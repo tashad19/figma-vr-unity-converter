@@ -5,18 +5,16 @@ using UnityEngine;
 public class Core {
     public static void Start(int escala){
         
-        int cont = 0;
-        for(int i = Global.documentID.Length-1; i > 0; i--){
-            if(Global.documentID[i] == '/'){
-                cont++;
-                if(cont == 1)
-                    Global.documentID = Global.documentID.Remove(i);
-                else if(cont == 2){
-                    Global.documentID = Global.documentID.Remove(0,i);
-                    break;
-                }
-            }
+        var match = System.Text.RegularExpressions.Regex.Match(
+            Global.documentID,
+            @"figma\.com\/(file|design)\/([a-zA-Z0-9]+)"
+        );
+
+        if (!match.Success) {
+            throw new Exception("Invalid Figma file URL");
         }
+
+        Global.documentID = match.Groups[2].Value;
                 
         // Chamada da API
         File apiDocument = APIService.GetDocument();

@@ -9,8 +9,8 @@ using System.IO;
 abstract class APIService {
 
     public static File GetDocument() {
-        HttpWebRequest request = (HttpWebRequest)WebRequest.Create($"https://api.figma.com/v1/files{Global.documentID}");
-        request.Headers.Add("Authorization", $"Bearer {Global.token}");
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create($"https://api.figma.com/v1/files/{Global.documentID}");
+        request.Headers.Add("X-Figma-Token", $"{Global.token}");
         using (HttpWebResponse response = (HttpWebResponse) request.GetResponse()) {
             StreamReader reader = new StreamReader(response.GetResponseStream());
             string json = reader.ReadToEnd();
@@ -21,8 +21,8 @@ abstract class APIService {
     }
 
     public static string GetImage() {
-        HttpWebRequest request = (HttpWebRequest)WebRequest.Create($"https://api.figma.com/v1/files{Global.documentID}/images");
-        request.Headers.Add("Authorization", $"Bearer {Global.token}");
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create($"https://api.figma.com/v1/files/{Global.documentID}/images");
+        request.Headers.Add("X-Figma-Token", $"{Global.token}");
         using (HttpWebResponse response = (HttpWebResponse) request.GetResponse()) {
             StreamReader reader = new StreamReader(response.GetResponseStream());
             return reader.ReadToEnd(); 
@@ -45,8 +45,8 @@ abstract class APIService {
     }
 
     public static string GetImageID(string id) {
-        HttpWebRequest request = (HttpWebRequest)WebRequest.Create($"https://api.figma.com/v1/images{Global.documentID}?ids={id}");
-        request.Headers.Add("Authorization", "Bearer "+ Global.token);
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create($"https://api.figma.com/v1/images/{Global.documentID}?ids={id}");
+        request.Headers.Add("X-Figma-Token", Global.token);
         using (HttpWebResponse response = (HttpWebResponse) request.GetResponse()) {
             StreamReader reader = new StreamReader(response.GetResponseStream());
             return reader.ReadToEnd(); 
